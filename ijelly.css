@@ -3279,3 +3279,28 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
         animation-duration: 3s !important;
     }
 }
+
+/* NERV fix: below ~1000px the text column is offset by 25vw while the poster
+   keeps up to 180px plus a side margin, so the poster covered the title and the
+   Video/Audio/Subtitles labels. Keep the column clear of it, and let the phone
+   button row scroll instead of clipping. */
+@media (max-width: 1000px) {
+    .layout-desktop .detailRibbon.detailRibbon .infoWrapper {
+        padding-left: max(0px, calc(min(25vw, 180px) + 52px - 25vw)) !important;
+    }
+    .layout-desktop .detailPagePrimaryContent.detailPagePrimaryContent.detailPagePrimaryContent {
+        padding-left: calc(min(25vw, 180px) + 52px) !important;
+    }
+}
+@media (max-width: 600px) {
+    .layout-desktop .detailRibbon.detailRibbon.detailRibbon {
+        padding-left: 12px !important;
+    }
+    .layout-desktop .detailRibbon.detailRibbon .infoWrapper {
+        padding-left: calc(min(25vw, 180px) + 40px) !important;
+    }
+    .layout-desktop .detailRibbon .mainDetailButtons {
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+    }
+}
