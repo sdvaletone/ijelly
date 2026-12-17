@@ -823,6 +823,16 @@ html.layout-tv body:not(:has(.backgroundContainer.withBackdrop)) .itemBackdrop {
     }
 }
 
+/* NERV: keep the accent fill on hover. .button-flat:hover further down has equal specificity and would swap in a
+   translucent white background under the dark label. */
+.detailButtons .btnPlay:hover,
+.detailButtons .button-play:hover,
+.detailButtons [data-action="play"]:hover,
+.mainDetailButtons .btnPlay:hover {
+    background: var(--apple-accent) !important;
+    color: var(--apple-on-accent) !important;
+}
+
 .detailButtons .btnPlay:active,
 .mainDetailButtons .btnPlay:active {
     transform: scale(0.95) !important;
@@ -1835,6 +1845,11 @@ select option,
 .emby-checkbox:checked + span + .checkboxOutline {
     background-color: var(--apple-accent) !important;
     border-color: var(--apple-accent) !important;
+}
+
+/* NERV: dark ink on the accent fill (white checkmark was 3.8:1). */
+.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon {
+    color: var(--apple-on-accent) !important;
 }
 
 .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root,
