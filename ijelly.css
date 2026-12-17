@@ -4,7 +4,9 @@
     --apple-glass-heavy: rgba(255, 255, 255, 0.2);
     --apple-text: #ffffff;
     --apple-text-dim: rgba(255, 255, 255, 0.6);
-    --apple-accent: #ff375f;
+    --apple-accent: #8d7ab5;
+    /* NERV: dark ink for text on an accent fill (5.1:1 on #8d7ab5; white is 3.8:1) */
+    --apple-on-accent: #100c18;
     --apple-radius: 12px;
     --apple-radius-large: 20px;
     --apple-blur: blur(25px) saturate(180%);
@@ -33,8 +35,21 @@
     --jf-palette-background-defaultImage: none;
     --jf-palette-background-paper: rgba(15, 15, 15, 0.9);
     --jf-palette-primary-main: var(--apple-accent);
-    --jf-palette-primary-dark: #c4163a;
-    --jf-palette-primary-light: #4da3ff;
+    --jf-palette-primary-dark: #6f5d99;
+    --jf-palette-primary-light: #c3b3e8;
+    /* NERV: Jellyfin 12 derives hover and selection tints from the *Channel values, which stayed stock blue */
+    --jf-palette-primary-mainChannel: 141 122 181;
+    --jf-palette-primary-darkChannel: 111 93 153;
+    --jf-palette-primary-lightChannel: 195 179 232;
+    --jf-palette-primary-contrastText: var(--apple-on-accent);
+    --jf-palette-primary-contrastTextChannel: 16 12 24;
+    --jf-palette-secondary-dark: #6f5d99;
+    --jf-palette-secondary-light: #c3b3e8;
+    --jf-palette-secondary-mainChannel: 141 122 181;
+    --jf-palette-secondary-darkChannel: 111 93 153;
+    --jf-palette-secondary-lightChannel: 195 179 232;
+    --jf-palette-secondary-contrastText: var(--apple-on-accent);
+    --jf-palette-secondary-contrastTextChannel: 16 12 24;
     --jf-palette-secondary-main: var(--apple-accent);
     --jf-palette-text-primary: var(--apple-text);
     --jf-palette-text-secondary: var(--apple-text-dim);
@@ -51,6 +66,10 @@
     --mui-palette-background-paper: rgba(15, 15, 15, 0.9);
     --mui-palette-primary-main: var(--apple-accent);
     --mui-palette-secondary-main: var(--apple-accent);
+    --mui-palette-primary-mainChannel: 141 122 181;
+    --mui-palette-primary-contrastText: var(--apple-on-accent);
+    --mui-palette-secondary-mainChannel: 141 122 181;
+    --mui-palette-secondary-contrastText: var(--apple-on-accent);
     --mui-palette-text-primary: var(--apple-text);
     --mui-palette-text-secondary: var(--apple-text-dim);
     --mui-palette-divider: rgba(255, 255, 255, 0.1);
@@ -389,7 +408,7 @@ header .logo svg {
 .emby-input:focus,
 .emby-textarea:focus {
     border-color: var(--apple-accent) !important;
-    box-shadow: 0 0 0 2px rgba(255, 55, 95, 0.3) !important;
+    box-shadow: 0 0 0 2px rgba(141, 122, 181, 0.3) !important;
 }
 
 .card,
@@ -722,6 +741,12 @@ h2.sectionTitle,
     display: block !important;
 }
 
+/* NERV fix: Jellyfin 12 never draws the item banner on TV (renderBackdrop skips it), so without a page backdrop
+   the 50vh band above stays empty and pushes the title and overview below the fold. Keep only room for the poster. */
+html.layout-tv body:not(:has(.backgroundContainer.withBackdrop)) .itemBackdrop {
+    height: calc(13.5em + 2vh) !important;
+}
+
 .layout-tv .detailRibbon {
     margin-top: -7.2em !important;
 }
@@ -778,12 +803,12 @@ h2.sectionTitle,
 .detailButtons [data-action="play"],
 .mainDetailButtons .btnPlay {
     background: var(--apple-accent) !important;
-    color: #fff !important;
+    color: var(--apple-on-accent) !important;
     border-radius: 50px !important;
     padding: 0.8em 2em !important;
     font-weight: 700 !important;
     font-size: 1.1em !important;
-    box-shadow: 0 4px 20px rgba(255, 55, 95, 0.4) !important;
+    box-shadow: 0 4px 20px rgba(141, 122, 181, 0.4) !important;
     transition: all 0.3s var(--apple-spring-fast) !important;
     border: none !important;
 }
@@ -794,7 +819,7 @@ h2.sectionTitle,
     .detailButtons [data-action="play"]:hover,
     .mainDetailButtons .btnPlay:hover {
         transform: scale(1.05) !important;
-        box-shadow: 0 6px 30px rgba(255, 55, 95, 0.6) !important;
+        box-shadow: 0 6px 30px rgba(141, 122, 181, 0.6) !important;
     }
 }
 
@@ -1322,6 +1347,19 @@ body:has(#videoOsdPage:not(.hide)) .skinHeader .headerLeft {
     transition: transform 0.25s var(--apple-spring-fast), translate 0.25s var(--apple-spring-fast) !important;
 }
 
+/* Jellyfin caps the inner box at max-width:70%; with left:0 + width:100% it hugged the left edge on TV, so size it to its text and centre it
+   (backported from upstream 3.1.3) */
+.videoSubtitles .videoSubtitlesInner,
+.videoSubtitles .videoSecondarySubtitlesInner,
+.videoSubtitlesInner.videoSubtitlesInner,
+.videoSecondarySubtitlesInner.videoSecondarySubtitlesInner {
+    width: fit-content !important;
+    max-width: min(70%, calc(100vw - 4rem)) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
+
 .libassjs-canvas-parent,
 .JASSUB {
     transform: none !important;
@@ -1746,7 +1784,7 @@ select option,
 .mediaSourceIndicator,
 .fullSyncIndicator {
     background-color: var(--apple-accent) !important;
-    color: #fff !important;
+    color: var(--apple-on-accent) !important;
 }
 
 .itemProgressBarForeground {
@@ -1763,7 +1801,7 @@ select option,
 
 .listItemIcon:not(.listItemIcon-transparent) {
     background-color: var(--apple-accent) !important;
-    color: #fff !important;
+    color: var(--apple-on-accent) !important;
 }
 
 .alphaPickerButton {
@@ -1777,7 +1815,7 @@ select option,
 
 .alphaPickerButton-tv:focus {
     background-color: var(--apple-accent) !important;
-    color: #fff !important;
+    color: var(--apple-on-accent) !important;
 }
 
 .selectionCommandsPanel {
@@ -2016,7 +2054,7 @@ select option,
 .MuiOutlinedInput-root.Mui-focused,
 [class*="FilledInput-root"][class*="focused"] {
     border-color: var(--apple-accent) !important;
-    box-shadow: 0 0 0 2px rgba(255, 55, 95, 0.3) !important;
+    box-shadow: 0 0 0 2px rgba(141, 122, 181, 0.3) !important;
 }
 
 .MuiSelect-select,
@@ -2392,7 +2430,7 @@ select option,
 .skip-button:focus-visible {
     background: var(--apple-accent) !important;
     border-color: rgba(255, 255, 255, 0.35) !important;
-    color: #ffffff !important;
+    color: var(--apple-on-accent) !important;
     transform: scale(1.03) !important;
 }
 
@@ -2537,7 +2575,7 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
 
 .upNextDialog-button.btnStartNow {
     background: var(--apple-accent) !important;
-    color: #ffffff !important;
+    color: var(--apple-on-accent) !important;
     border-color: transparent !important;
 }
 
@@ -2827,7 +2865,7 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
 .searchSuggestionsList .button-link:focus-visible {
     background: var(--apple-accent) !important;
     border-color: transparent !important;
-    color: #ffffff !important;
+    color: var(--apple-on-accent) !important;
     transform: translateY(-1px) !important;
 }
 
@@ -3136,8 +3174,8 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
     z-index: 0 !important;
     pointer-events: none !important;
     background:
-        radial-gradient(ellipse 46% 34% at 38% 36%, rgba(255, 55, 95, 0.28) 0%, rgba(255, 55, 95, 0.08) 45%, transparent 72%),
-        radial-gradient(ellipse 44% 32% at 64% 62%, rgba(255, 143, 167, 0.22) 0%, rgba(255, 143, 167, 0.06) 45%, transparent 72%),
+        radial-gradient(ellipse 46% 34% at 38% 36%, rgba(141, 122, 181, 0.28) 0%, rgba(141, 122, 181, 0.08) 45%, transparent 72%),
+        radial-gradient(ellipse 44% 32% at 64% 62%, rgba(195, 179, 232, 0.22) 0%, rgba(195, 179, 232, 0.06) 45%, transparent 72%),
         radial-gradient(ellipse 52% 46% at 50% 50%, rgba(99, 102, 241, 0.18) 0%, transparent 70%) !important;
 }
 
@@ -3155,7 +3193,7 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
     z-index: 2 !important;
     opacity: 0.72 !important;
     pointer-events: none !important;
-    background: radial-gradient(circle, rgba(255, 55, 95, 0.45) 22%, rgba(255, 143, 167, 0.16) 46%, transparent 72%) !important;
+    background: radial-gradient(circle, rgba(141, 122, 181, 0.45) 22%, rgba(195, 179, 232, 0.16) 46%, transparent 72%) !important;
 }
 
 .docspinner .mdl-spinner__circle-clipper,
@@ -3188,24 +3226,24 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
 
 .docspinner.mdlSpinnerActive .mdl-spinner__layer-1 {
     background:
-        radial-gradient(ellipse 36% 22% at 32% 28%, rgba(255, 55, 95, 0.52) 0%, rgba(255, 55, 95, 0.18) 48%, transparent 76%),
-        radial-gradient(ellipse 32% 24% at 70% 66%, rgba(255, 143, 167, 0.44) 0%, rgba(255, 143, 167, 0.14) 50%, transparent 78%),
+        radial-gradient(ellipse 36% 22% at 32% 28%, rgba(141, 122, 181, 0.52) 0%, rgba(141, 122, 181, 0.18) 48%, transparent 76%),
+        radial-gradient(ellipse 32% 24% at 70% 66%, rgba(195, 179, 232, 0.44) 0%, rgba(195, 179, 232, 0.14) 50%, transparent 78%),
         radial-gradient(ellipse 28% 36% at 62% 26%, rgba(99, 102, 241, 0.36) 0%, transparent 72%) !important;
     animation: ijellyAuroraRadiateCW 3.8s cubic-bezier(0.18, 0.65, 0.35, 0.98) infinite !important;
 }
 
 .docspinner.mdlSpinnerActive .mdl-spinner__layer-2 {
     background:
-        radial-gradient(ellipse 34% 20% at 68% 34%, rgba(255, 143, 167, 0.46) 0%, rgba(255, 143, 167, 0.14) 48%, transparent 76%),
-        radial-gradient(ellipse 30% 24% at 30% 68%, rgba(255, 228, 234, 0.24) 0%, rgba(255, 55, 95, 0.16) 46%, transparent 76%),
-        radial-gradient(ellipse 36% 24% at 48% 24%, rgba(255, 55, 95, 0.32) 0%, transparent 72%) !important;
+        radial-gradient(ellipse 34% 20% at 68% 34%, rgba(195, 179, 232, 0.46) 0%, rgba(195, 179, 232, 0.14) 48%, transparent 76%),
+        radial-gradient(ellipse 30% 24% at 30% 68%, rgba(232, 226, 245, 0.24) 0%, rgba(141, 122, 181, 0.16) 46%, transparent 76%),
+        radial-gradient(ellipse 36% 24% at 48% 24%, rgba(141, 122, 181, 0.32) 0%, transparent 72%) !important;
     animation: ijellyAuroraRadiateCCW 3.8s cubic-bezier(0.18, 0.65, 0.35, 0.98) -1.26s infinite !important;
 }
 
 .docspinner.mdlSpinnerActive .mdl-spinner__layer-3 {
     background:
         radial-gradient(ellipse 34% 22% at 34% 64%, rgba(99, 102, 241, 0.44) 0%, rgba(99, 102, 241, 0.14) 48%, transparent 76%),
-        radial-gradient(ellipse 32% 22% at 66% 36%, rgba(255, 55, 95, 0.42) 0%, rgba(255, 143, 167, 0.12) 50%, transparent 76%) !important;
+        radial-gradient(ellipse 32% 22% at 66% 36%, rgba(141, 122, 181, 0.42) 0%, rgba(195, 179, 232, 0.12) 50%, transparent 76%) !important;
     animation: ijellyAuroraRadiateCW 3.8s cubic-bezier(0.18, 0.65, 0.35, 0.98) -2.53s infinite !important;
 }
 
@@ -3218,8 +3256,8 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
     z-index: 3 !important;
     opacity: 1 !important;
     overflow: visible !important;
-    border: 2.2px solid #ff375f !important;
-    background: radial-gradient(circle at 50% 50%, #020205 60%, #060812 82%, rgba(255, 55, 95, 0.28) 100%) !important;
+    border: 2.2px solid #8d7ab5 !important;
+    background: radial-gradient(circle at 50% 50%, #020205 60%, #060812 82%, rgba(141, 122, 181, 0.28) 100%) !important;
     box-shadow: none !important;
     will-change: transform !important;
     animation: ijellyPulseCore 2.6s ease-in-out infinite !important;
@@ -3230,7 +3268,7 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
     position: absolute !important;
     inset: -7px !important;
     border-radius: 50% !important;
-    background: conic-gradient(from 0deg, transparent 0deg, transparent 210deg, #ff375f 314deg, #ff8fa7 360deg) !important;
+    background: conic-gradient(from 0deg, transparent 0deg, transparent 210deg, #8d7ab5 314deg, #c3b3e8 360deg) !important;
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 0.5px)) !important;
     mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 0.5px)) !important;
     will-change: transform !important;
@@ -3243,7 +3281,7 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
     position: absolute !important;
     inset: -15px !important;
     border-radius: 50% !important;
-    background: radial-gradient(circle 8.5px at 50% 9px, #ffffff 0%, #ff8fa7 26%, #ff375f 56%, transparent 100%) !important;
+    background: radial-gradient(circle 8.5px at 50% 9px, #ffffff 0%, #c3b3e8 26%, #8d7ab5 56%, transparent 100%) !important;
     will-change: transform !important;
     animation: ijellySpinCW 1.35s linear infinite !important;
     pointer-events: none !important;
@@ -3312,6 +3350,10 @@ body:has(#videoOsdPage:not(.hide) .videoOsdBottom:not(.videoOsdBottom-hidden)) .
         display: none !important;
     }
     .card .cardOverlayButton.itemAction {
+        display: none !important;
+    }
+    /* The card's button group is left empty once its button is hidden; without this it shows as a dark dot. */
+    .card .cardOverlayButton-br:not(:has(> :not(.cardOverlayButton.itemAction))) {
         display: none !important;
     }
 }

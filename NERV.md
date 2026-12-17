@@ -4,14 +4,18 @@ Fork of [safiyu/ijelly](https://github.com/safiyu/ijelly), a Jellyfin CSS theme,
 
 ## Used by
 
-NERV's `scripts/reconcile-jellyfin-branding.sh` imports the pinned tag through jsDelivr: `IJELLY_IMPORT` points at `sdvaletone/ijelly@3.1.2-nerv.2/ijelly.css`. See [NERV repos](https://github.com/sdvaletone/NERV/blob/main/docs/repos.md).
+NERV's `scripts/reconcile-jellyfin-branding.sh` imports the pinned tag through jsDelivr: `IJELLY_IMPORT` points at `sdvaletone/ijelly@3.1.2-nerv.3/ijelly.css`. See [NERV repos](https://github.com/sdvaletone/NERV/blob/main/docs/repos.md).
 
-## What differs from upstream (3.1.2-nerv.2, on 3.1.2)
+## What differs from upstream (3.1.2-nerv.3, on 3.1.2)
 
-- Detail-page text stays clear of the poster on tablet and phone widths (also in `3.1.2-nerv.1`).
-- Apple red accent (`#ff375f`) and a decluttered library on phone widths.
+- Detail-page text stays clear of the poster on tablet and phone widths (since `3.1.2-nerv.1`).
+- Decluttered library on phone widths (since `3.1.2-nerv.2`).
+- Violet accent (`#8d7ab5`) to match the NERV Glass layer, replacing Apple red. Text on an accent fill uses dark ink (`--apple-on-accent`, 5.1:1) because white was 3.8:1. The Jellyfin 12 MUI palette channels now carry the accent instead of stock blue (`3.1.2-nerv.3`).
+- TV detail pages without a backdrop no longer leave an empty half-screen band above the title (`3.1.2-nerv.3`).
+- Phone cards no longer show a dark dot where the hidden overlay button was (`3.1.2-nerv.3`).
+- Subtitle centring backported from upstream 3.1.3 (`3.1.2-nerv.3`).
 
-The same two commits sit on `main` ahead of upstream.
+These commits sit on `main` ahead of upstream.
 
 ## Build / update
 
